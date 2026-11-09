@@ -27,3 +27,6 @@ server:
 
 app:
   timezone: Asia/Kuala_Lumpur
+  jwt:
+    expiry-minutes: 60
+    issuer: smartstock-api
