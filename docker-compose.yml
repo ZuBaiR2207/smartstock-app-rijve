@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16
+    container_name: smartstock-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-smartstock}
+      POSTGRES_USER: ${DB_USER:-smartstock}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change_me}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-smartstock} -d ${DB_NAME:-smartstock}"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  pgdata:
