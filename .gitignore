@@ -1,5 +1,9 @@
 target/
 .env
+.env.local
+# Local overrides that hold secrets (never commit); see .env.example.
+application-local.yml
+**/application-local.yml
 .idea/
 *.iml
 .vscode/
