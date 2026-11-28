@@ -38,6 +38,13 @@ public class GlobalExceptionHandler {
                 errorBody(401, "Unauthorized", ex.getMessage(), request.getRequestURI(), null));
     }
 
+    @ExceptionHandler(BusinessException.class)
+    public ResponseEntity<Map<String, Object>> handleBusiness(
+            BusinessException ex, HttpServletRequest request) {
+        return ResponseEntity.badRequest().body(
+                errorBody(400, "Bad Request", ex.getMessage(), request.getRequestURI(), null));
+    }
+
     @ExceptionHandler(ConflictException.class)
     public ResponseEntity<Map<String, Object>> handleConflict(
             ConflictException ex, HttpServletRequest request) {

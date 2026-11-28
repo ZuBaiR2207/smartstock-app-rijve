@@ -6,6 +6,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
+import org.springframework.security.oauth2.core.OAuth2Error;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Component;
 
@@ -30,16 +32,23 @@ public class JwtAuthenticationConverter
             userId = Long.parseLong(jwt.getSubject());
         } catch (NumberFormatException e) {
             log.debug("JWT sub is not a valid user id");
-            return null;
+            throw invalidToken();
         }
 
         var user = userRepository.findById(userId).orElse(null);
         if (user == null || !user.isActive()) {
             log.debug("JWT references unknown or inactive user id={}", userId);
-            return null;
+            throw invalidToken();
         }
 
         var authority = new SimpleGrantedAuthority("ROLE_" + user.getRole().name());
         return new UsernamePasswordAuthenticationToken(user, jwt, List.of(authority));
+    }
+
+    // A valid signature is not enough: the user must still exist and be active (A4).
+    // Throwing keeps Spring Security in charge of the 401 response.
+    private OAuth2AuthenticationException invalidToken() {
+        return new OAuth2AuthenticationException(
+                new OAuth2Error("invalid_token", "User is unknown or inactive", null));
     }
 }

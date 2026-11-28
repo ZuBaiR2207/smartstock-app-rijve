@@ -49,13 +49,15 @@ public class JwtConfig {
     private byte[] resolvedSecret() {
         if (jwtSecret == null || jwtSecret.isBlank()) {
             throw new IllegalStateException(
-                    "JWT_SECRET environment variable is not set. " +
-                    "Provide a secret of at least 32 bytes.");
+                    "JWT_SECRET is not set. Put it in the project root .env " +
+                    "(see .env.example) or in the environment. " +
+                    "Generate one with: openssl rand -base64 48");
         }
         byte[] bytes = jwtSecret.getBytes(StandardCharsets.UTF_8);
         if (bytes.length < 32) {
             throw new IllegalStateException(
-                    "JWT_SECRET must be at least 32 bytes, got " + bytes.length + ".");
+                    "JWT_SECRET must be at least 32 bytes, got " + bytes.length + ". " +
+                    "Generate one with: openssl rand -base64 48");
         }
         return bytes;
     }

@@ -1,6 +1,14 @@
 spring:
   application:
     name: smartstock-api
+  # Local development reads the gitignored .env in the project root.
+  # Both paths are tried so the app starts whether the working directory is the
+  # project root or backend/. In deployment there is no file and the real
+  # environment variables are used instead.
+  config:
+    import:
+      - optional:file:./.env[.properties]
+      - optional:file:../.env[.properties]
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/smartstock}
     username: ${DB_USER:smartstock}
@@ -30,3 +38,7 @@ app:
   jwt:
     expiry-minutes: 60
     issuer: smartstock-api
+  reorder:
+    # Writes DRAFT purchase orders for every item below its reorder point, every night.
+    auto-draft-enabled: ${AUTO_DRAFT_ENABLED:true}
+    auto-draft-cron: ${AUTO_DRAFT_CRON:0 30 0 * * *}
