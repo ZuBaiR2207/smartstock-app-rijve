@@ -82,7 +82,8 @@ export class AuthService {
   }
 
   private isLocked(user: Selectable<UsersTable>): boolean {
-    return user.locked_until !== null && user.locked_until.getTime() > Date.now();
+    // != null, not !== null: a missing column must not throw a TypeError here.
+    return user.locked_until != null && user.locked_until.getTime() > Date.now();
   }
 
   private lockedMessage(user: Selectable<UsersTable>): string {

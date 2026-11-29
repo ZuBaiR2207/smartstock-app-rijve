@@ -10,6 +10,11 @@ import { DbService } from '../db/db.service';
  * the account locks for a while; a successful sign-in or a password change
  * clears both. Only real accounts accumulate failures, so the endpoint cannot
  * be used to discover which emails exist.
+ *
+ * Each failure is one UPDATE, mirroring UserRepository.recordFailedLogin.
+ * Reading the counter into JS and writing it back would let parallel guesses
+ * overwrite each other, so ten concurrent attempts could never reach the
+ * threshold. Postgres row-locks the UPDATE, so every attempt counts.
  */
 @Injectable()
 export class LoginAttemptService {
@@ -21,37 +26,45 @@ export class LoginAttemptService {
   ) {}
 
   async recordFailure(user: Selectable<UsersTable>): Promise<void> {
-    const attempts = user.failed_login_attempts + 1;
-    if (attempts >= this.config.lockoutAttempts) {
-      this.logger.warn(
-        `Account ${user.id} locked for ${this.config.lockoutMinutes} minutes after ${attempts} failed sign-in attempts`,
-      );
-      await this.db.db
-        .updateTable('users')
-        .set({
-          failed_login_attempts: 0,
-          locked_until: sql<Date>`now() + ${`${this.config.lockoutMinutes} minutes`}::interval`,
-        })
-        .where('id', '=', user.id)
-        .execute();
-      return;
-    }
+    const maxAttempts = this.config.lockoutAttempts;
+    const lockUntil = new Date(Date.now() + this.config.lockoutMinutes * 60_000);
 
-    await this.db.db
+    const updated = await this.db.db
       .updateTable('users')
-      .set({ failed_login_attempts: attempts })
+      .set({
+        // Both expressions read the OLD row, so the lock decision and the reset
+        // see the same counter value, exactly like the Java query.
+        failed_login_attempts: sql<number>`
+          CASE WHEN failed_login_attempts + 1 >= ${maxAttempts}
+               THEN 0 ELSE failed_login_attempts + 1 END`,
+        locked_until: sql<Date | null>`
+          CASE WHEN failed_login_attempts + 1 >= ${maxAttempts}
+               THEN ${lockUntil} ELSE locked_until END`,
+      })
       .where('id', '=', user.id)
-      .execute();
+      .returning(['failed_login_attempts', 'locked_until'])
+      .executeTakeFirst();
+
+    if (updated?.locked_until != null) {
+      this.logger.warn(
+        `Account ${user.id} locked for ${this.config.lockoutMinutes} minutes after ${maxAttempts} failed sign-in attempts`,
+      );
+    }
   }
 
   async recordSuccess(user: Selectable<UsersTable>): Promise<void> {
-    if (user.failed_login_attempts === 0 && user.locked_until === null) {
-      return;
-    }
+    // The guard keeps a successful sign-in from writing when there is nothing
+    // to clear, matching clearFailedLogins in the Java repository.
     await this.db.db
       .updateTable('users')
       .set({ failed_login_attempts: 0, locked_until: null })
       .where('id', '=', user.id)
+      .where((eb) =>
+        eb.or([
+          eb('failed_login_attempts', '<>', 0),
+          eb('locked_until', 'is not', null),
+        ]),
+      )
       .execute();
   }
 }

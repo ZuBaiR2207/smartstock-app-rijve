@@ -1,21 +1,22 @@
-import { IsEmail, IsNotEmpty, IsString, MinLength } from 'class-validator';
+import { IsEmail, IsString, MinLength } from 'class-validator';
+import { IsNotBlank } from '../common/is-not-blank';
 
 export class LoginRequest {
-  @IsNotEmpty({ message: 'must not be blank' })
+  @IsNotBlank()
   @IsEmail({}, { message: 'must be a well-formed email address' })
   email!: string;
 
-  @IsNotEmpty({ message: 'must not be blank' })
+  @IsNotBlank()
   @IsString({ message: 'must be a string' })
   password!: string;
 }
 
 export class ChangePasswordRequest {
-  @IsNotEmpty({ message: 'must not be blank' })
+  @IsNotBlank()
   @IsString({ message: 'must be a string' })
   currentPassword!: string;
 
-  @IsNotEmpty({ message: 'must not be blank' })
+  @IsNotBlank()
   @MinLength(12, { message: 'Password must be at least 12 characters' })
   newPassword!: string;
 }
