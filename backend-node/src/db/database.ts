@@ -30,6 +30,61 @@ export interface UsersTable {
   created_at: Generated<Date>;
 }
 
+export interface CategoriesTable {
+  id: Generated<number>;
+  name: string;
+}
+
+export interface SuppliersTable {
+  id: Generated<number>;
+  name: string;
+  phone: string | null;
+  email: string | null;
+  address: string | null;
+  active: Generated<boolean>;
+  created_at: Generated<Date>;
+}
+
+export interface ItemsTable {
+  id: Generated<number>;
+  sku: string;
+  name_en: string;
+  name_ms: string | null;
+  unit: string;
+  category_id: number | null;
+  perishable: Generated<boolean>;
+  quantity: string;
+  safety_stock: string;
+  target_level: string | null;
+  review_days: Generated<number>;
+  active: Generated<boolean>;
+  created_at: Generated<Date>;
+  version: Generated<number>;
+}
+
+export interface SupplierItemsTable {
+  id: Generated<number>;
+  supplier_id: number;
+  item_id: number;
+  unit_price: string;
+  lead_time_days: Generated<number>;
+  pack_size: Generated<string>;
+  min_order_qty: Generated<string>;
+  preferred: Generated<boolean>;
+}
+
+export interface SettingsTable {
+  id: Generated<number>;
+  approval_threshold: Generated<string>;
+  forecast_days: Generated<number>;
+  default_safety_days: Generated<number>;
+}
+
 export interface Database {
   users: UsersTable;
+  categories: CategoriesTable;
+  suppliers: SuppliersTable;
+  items: ItemsTable;
+  supplier_items: SupplierItemsTable;
+  settings: SettingsTable;
 }

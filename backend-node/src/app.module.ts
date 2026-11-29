@@ -1,10 +1,21 @@
 import { Module } from '@nestjs/common';
 import { AuthModule } from './auth/auth.module';
+import { CategoryModule } from './categories/category.module';
 import { AppConfigModule } from './config/app-config.module';
 import { DbModule } from './db/db.module';
 import { HealthModule } from './health/health.module';
+import { SettingsModule } from './settings/settings.module';
+import { SupplierModule } from './suppliers/supplier.module';
 
 @Module({
-  imports: [AppConfigModule, DbModule, AuthModule, HealthModule],
+  imports: [
+    AppConfigModule,
+    DbModule,
+    AuthModule,
+    HealthModule,
+    CategoryModule,
+    SupplierModule,
+    SettingsModule,
+  ],
 })
 export class AppModule {}
