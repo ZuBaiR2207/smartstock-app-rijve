@@ -1,0 +1,35 @@
+sku,name_en,name_ms,unit,category,perishable,safety_stock,target_level,review_days
+RICE-001,Basmati Rice 10kg,Beras Basmati 10kg,bag,Dry Goods,false,2,6,7
+RICE-002,Jasmine Rice 5kg,Beras Jasmine 5kg,bag,Dry Goods,false,2,5,7
+FLOUR-001,All-Purpose Flour 1kg,Tepung Gandum 1kg,pack,Dry Goods,false,4,12,14
+FLOUR-002,Rice Flour 1kg,Tepung Beras 1kg,pack,Dry Goods,false,3,10,14
+OIL-001,Cooking Oil 5L,Minyak Masak 5L,bottle,Dry Goods,false,3,8,14
+OIL-002,Palm Oil 17kg,Minyak Sawit 17kg,drum,Dry Goods,false,1,3,30
+SALT-001,Fine Salt 1kg,Garam Halus 1kg,pack,Dry Goods,false,2,6,30
+SUGAR-001,White Sugar 1kg,Gula Pasir 1kg,pack,Dry Goods,false,3,9,30
+NOODLE-001,Yellow Noodles 500g,Mi Kuning 500g,pack,Noodles,true,6,20,3
+NOODLE-002,Rice Vermicelli 400g,Bihun 400g,pack,Noodles,false,5,15,7
+NOODLE-003,Hokkien Noodles 500g,Mi Hokkien 500g,pack,Noodles,true,5,15,3
+CHICK-001,Whole Chicken 1.5kg,Ayam Utuh 1.5kg,kg,Meat & Seafood,true,8,30,2
+CHICK-002,Chicken Thigh Fillet,Isot Ayam Paha,kg,Meat & Seafood,true,6,25,2
+BEEF-001,Sliced Beef 500g,Daging Cincang 500g,pack,Meat & Seafood,true,4,14,2
+FISH-001,Mackerel Whole,Ikan Kembong,kg,Meat & Seafood,true,5,18,2
+PRAWN-001,Tiger Prawns,Udang Harimau,kg,Meat & Seafood,true,3,12,2
+EGG-001,Eggs Grade A 30pcs,Telur Gred A 30biji,tray,Meat & Seafood,true,6,24,3
+VEG-001,Bean Sprouts 500g,Taugeh 500g,pack,Produce,true,4,16,2
+VEG-002,Water Spinach 500g,Kangkung 500g,pack,Produce,true,4,14,2
+VEG-003,Choy Sum 500g,Sawi 500g,pack,Produce,true,3,12,2
+VEG-004,Onions 3kg,Bawang Besar 3kg,bag,Produce,true,2,8,5
+VEG-005,Garlic 500g,Bawang Putih 500g,pack,Produce,true,2,8,7
+VEG-006,Red Chilli 250g,Cili Merah 250g,pack,Produce,true,3,12,2
+VEG-007,Curry Leaves 100g,Daun Kari 100g,pack,Produce,true,2,6,3
+SAMBAL-001,Sambal Paste 1kg,Pes Sambal 1kg,tub,Sauces,true,3,10,5
+SAUCE-001,Sweet Soy Sauce 620ml,Kicap Manis 620ml,bottle,Sauces,false,3,10,14
+SAUCE-002,Oyster Sauce 510ml,Sos Tiram 510ml,bottle,Sauces,false,2,8,14
+SAUCE-003,Dark Soy Sauce 500ml,Kicap Pekat 500ml,bottle,Sauces,false,2,8,14
+SPICE-001,Curry Powder 1kg,Serbuk Kari 1kg,pack,Sauces,false,2,6,30
+SPICE-002,Chilli Powder 500g,Serbuk Cili 500g,pack,Sauces,false,2,6,30
+DRINK-001,Iced Tea Powder 1kg,Teh Ais Serbuk 1kg,pack,Beverages,false,2,6,14
+DRINK-002,Condensed Milk 390g,Susu Pekat 390g,can,Beverages,false,4,14,14
+DRINK-003,Evaporated Milk 390g,Susu Sejat 390g,can,Beverages,false,3,10,14
+ICE-001,Bagged Ice 2kg,Ais Batu 2kg,bag,Beverages,true,4,20,1
