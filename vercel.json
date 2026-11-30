@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm install --prefix backend-node && npm install --prefix frontend",
+  "buildCommand": "npm run build --prefix backend-node && npm run build --prefix frontend",
+  "outputDirectory": "frontend/dist",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": ["backend-node/dist/**", "backend-node/node_modules/**"],
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/actuator/(.*)", "destination": "/api/index" },
+    { "source": "/health", "destination": "/api/index" },
+    { "source": "/((?!api/|actuator/|health).*)", "destination": "/index.html" }
+  ],
+  "crons": [
+    { "path": "/api/cron/daily-usage", "schedule": "10 16 * * *" },
+    { "path": "/api/cron/auto-draft", "schedule": "30 16 * * *" }
+  ]
+}

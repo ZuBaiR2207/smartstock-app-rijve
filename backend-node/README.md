@@ -57,6 +57,10 @@ node scripts/smoke-purchase.mjs
 
 ## Deploying the API on Vercel
 
+Deploying the **whole application** (site + API from one origin) is the
+recommended setup — see `../docs/deploy-vercel.md`. The notes below cover
+deploying this API on its own.
+
 The backend is serverless-ready: `src/app.ts` builds the app once and
 `api/index.js` hands Vercel the Express handler (`vercel.json` rewrites every
 path to it). Set the project root to `backend-node/` when importing it.
