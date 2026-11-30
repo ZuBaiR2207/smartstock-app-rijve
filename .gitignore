@@ -10,4 +10,6 @@ application-local.yml
 node_modules/
 dist/
 *.log
+*.zip
+*.tsbuildinfo
 .DS_Store

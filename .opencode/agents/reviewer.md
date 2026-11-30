@@ -1,7 +1,7 @@
 ---
 description: Read-only reviewer and QA. Runs the builds, tests and contract checks, finds regressions against the frozen API, and gives a deploy go/no-go verdict. Use before every merge or deployment.
 mode: all
-model: opencode/deepseek-v4.1-flash-free
+model: ilmu/ilmu-glm-5.3-flash
 color: "#f5a623"
 permissions:
   - action: subagent
