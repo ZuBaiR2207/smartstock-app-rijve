@@ -291,6 +291,16 @@
     "saveReceive": "Simpan penghantaran",
     "receiving": "Menyimpan"
   },
+  "categories": {
+    "title": "Kategori",
+    "sentence": "Kumpulan untuk senarai barangan. Import CSV memadankan nama tepat.",
+    "nameLabel": "Nama kategori",
+    "add": "Tambah kategori",
+    "loading": "Memuatkan kategori",
+    "loadError": "Kategori tidak dapat dimuatkan.",
+    "error": "Kategori tidak dapat disimpan.",
+    "empty": "Belum ada kategori."
+  },
   "suppliers": {
     "title": "Pembekal",
     "sentence": "Pembekal, harga dan masa penghantaran.",

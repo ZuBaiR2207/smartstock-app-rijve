@@ -291,6 +291,16 @@
     "saveReceive": "Save delivery",
     "receiving": "Saving"
   },
+  "categories": {
+    "title": "Categories",
+    "sentence": "Groups for the item list. The CSV import matches the name exactly.",
+    "nameLabel": "Category name",
+    "add": "Add category",
+    "loading": "Loading categories",
+    "loadError": "Categories could not be loaded.",
+    "error": "The category could not be saved.",
+    "empty": "No categories yet."
+  },
   "suppliers": {
     "title": "Suppliers",
     "sentence": "Suppliers, prices and lead times.",

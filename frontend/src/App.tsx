@@ -5,6 +5,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/AppShell';
 import { useAuth } from './features/auth/AuthContext';
 import { canManage, isOwner } from './features/auth/access';
+import { CategoriesPage } from './features/categories/CategoriesPage';
 import { LoginPage } from './features/auth/LoginPage';
 import { HistoryPage } from './features/history/HistoryPage';
 import { ItemFormRoute } from './features/items/ItemFormRoute';
@@ -135,6 +136,18 @@ export function App() {
             <AppShell title={t('orders.title')}>
               <OrderDetailPage />
             </AppShell>
+          </Protected>
+        }
+      />
+      <Route
+        path="/categories"
+        element={
+          <Protected>
+            <ManagersOnly>
+              <AppShell title={t('categories.title')}>
+                <CategoriesPage />
+              </AppShell>
+            </ManagersOnly>
           </Protected>
         }
       />

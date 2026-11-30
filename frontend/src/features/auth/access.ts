@@ -14,6 +14,7 @@ export const NAV_ITEMS: NavItem[] = [
   { to: '/today', labelKey: 'today.title', roles: ALL, onPhone: true },
   { to: '/stock', labelKey: 'stock.title', roles: ALL, onPhone: true },
   { to: '/items', labelKey: 'items.title', roles: ALL, onPhone: true },
+  { to: '/categories', labelKey: 'categories.title', roles: MANAGERS, onPhone: false },
   { to: '/reorder', labelKey: 'reorder.title', roles: MANAGERS, onPhone: false },
   { to: '/orders', labelKey: 'orders.title', roles: ALL, onPhone: true },
   { to: '/suppliers', labelKey: 'suppliers.title', roles: MANAGERS, onPhone: false },

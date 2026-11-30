@@ -13,3 +13,5 @@ dist/
 *.zip
 *.tsbuildinfo
 .DS_Store
+
+docs/demo-inventory.csv
