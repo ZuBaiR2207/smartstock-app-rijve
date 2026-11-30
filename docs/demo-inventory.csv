@@ -33,3 +33,29 @@ DRINK-001,Iced Tea Powder 1kg,Teh Ais Serbuk 1kg,pack,Beverages,false,2,6,14
 DRINK-002,Condensed Milk 390g,Susu Pekat 390g,can,Beverages,false,4,14,14
 DRINK-003,Evaporated Milk 390g,Susu Sejat 390g,can,Beverages,false,3,10,14
 ICE-001,Bagged Ice 2kg,Ais Batu 2kg,bag,Beverages,true,4,20,1
+BOX-001,Take-away Box Large 50pcs,Kotak Bungkus Besar 50keping,box,Packaging,false,4,16,14
+BOX-002,Take-away Box Medium 50pcs,Kotak Bungkus Sederhana 50keping,box,Packaging,false,4,16,14
+BOX-003,Take-away Sauce Cup 100pcs,Cawan Sos 100keping,pack,Packaging,false,3,12,14
+BAG-001,Plastic Carry Bag 100pcs,Plastik Bungkusan 100keping,pack,Packaging,false,4,14,14
+BAG-002,Paper Bag Medium 50pcs,Beg Kertas 50keping,pack,Packaging,false,3,10,14
+WRAP-001,Cling Wrap 30cm x 300m,Pembalut Plastik 300m,roll,Packaging,false,2,6,30
+FOIL-001,Aluminium Foil 30cm x 25m,Dadung Aluminium 25m,roll,Packaging,false,2,6,30
+CUTLERY-001,Disposable Spoon 100pcs,Sudu Sekali Guna 100keping,pack,Packaging,false,3,10,14
+CUTLERY-002,Disposable Chopsticks 100pcs,Penyepit Sekali Guna 100keping,pack,Packaging,false,3,10,14
+TISSUE-001,Paper Napkin 500pcs,Tishu Kertas 500keping,pack,Packaging,false,4,16,14
+TISSUE-002,Toilet Roll 10rolls,Tisu Tandas 10gulung,pack,Packaging,false,3,10,14
+GLOVE-001,Disposable Gloves 100pcs,Sarung Tangan 100keping,pack,Cleaning,false,3,10,14
+GLOVE-002,Rubber Gloves Heavy,Sarung Tangan Getah Berat,pair,Cleaning,false,2,5,30
+WASH-001,Dish Soap 5L,Sabun Pinggan 5L,bottle,Cleaning,false,2,6,14
+WASH-002,Hand Wash 5L,Pembasmi Tangan 5L,bottle,Cleaning,false,2,6,14
+CLEAN-001,Floor Cleaner 5L,Pencuci Lantai 5L,bottle,Cleaning,false,2,5,14
+CLEAN-002,Toilet Cleaner 1L,Pencuci Tandas 1L,bottle,Cleaning,false,2,6,14
+CLEAN-003,Kitchen Degreaser 5L,Pembersih Degil 5L,bottle,Cleaning,false,2,5,14
+CLEAN-004,Bleach 1L,Pencuci Klorin 1L,bottle,Cleaning,false,2,6,14
+CLEAN-005,Scouring Pad 10pcs,Zembun Steel 10keping,pack,Cleaning,false,2,8,14
+CLEAN-006,Garbage Bag Large 50pcs,Beg Sampah Besar 50keping,pack,Cleaning,false,3,10,14
+PEST-001,Insect Killer Spray 600ml,Racun Serangga 600ml,bottle,Pest Control,false,1,4,30
+PEST-002,Rat Bait Blocks 1kg,Perangkap Tikus 1kg,pack,Pest Control,false,1,3,30
+PEST-003,Fly Trap Refill,Isi Semula Perangkap Lalat,pack,Pest Control,false,1,3,30
+MATCH-001,Matchbox 10s,Paduan Nyalaan 10,pack,Cleaning,false,2,6,30
+FOIL-002,Baking Paper 45m,Kertas Bakar 45m,roll,Cleaning,false,1,4,30
