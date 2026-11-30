@@ -6,6 +6,7 @@ import { DbModule } from './db/db.module';
 import { HealthModule } from './health/health.module';
 import { ItemModule } from './item/item.module';
 import { SettingsModule } from './settings/settings.module';
+import { StockModule } from './stock/stock.module';
 import { SupplierModule } from './suppliers/supplier.module';
 
 @Module({
@@ -15,6 +16,7 @@ import { SupplierModule } from './suppliers/supplier.module';
     AuthModule,
     HealthModule,
     ItemModule,
+    StockModule,
     CategoryModule,
     SupplierModule,
     SettingsModule,

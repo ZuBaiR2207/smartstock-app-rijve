@@ -80,6 +80,21 @@ export interface SettingsTable {
   default_safety_days: Generated<number>;
 }
 
+export interface StockMovementsTable {
+  id: Generated<number>;
+  item_id: number;
+  type: StockMovementType;
+  /** Signed: positive for IN, negative for USAGE, WASTE and corrective ADJUST. */
+  quantity: string;
+  quantity_after: string;
+  reason_code: string | null;
+  note: string | null;
+  expiry_date: string | null;
+  po_item_id: number | null;
+  user_id: number;
+  created_at: Generated<Date>;
+}
+
 export interface Database {
   users: UsersTable;
   categories: CategoriesTable;
@@ -87,4 +102,5 @@ export interface Database {
   items: ItemsTable;
   supplier_items: SupplierItemsTable;
   settings: SettingsTable;
+  stock_movements: StockMovementsTable;
 }
