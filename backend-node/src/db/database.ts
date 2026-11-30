@@ -95,6 +95,48 @@ export interface StockMovementsTable {
   created_at: Generated<Date>;
 }
 
+export interface DailyUsageTable {
+  id: Generated<number>;
+  item_id: number;
+  usage_date: string;
+  usage_qty: string;
+  weekday: number;
+}
+
+export interface ForecastEvaluationsTable {
+  id: Generated<number>;
+  item_id: number;
+  method: string;
+  mae: string | null;
+  mape: string | null;
+  period_from: string;
+  period_to: string;
+  created_at: Generated<Date>;
+}
+
+export interface PurchaseOrdersTable {
+  id: Generated<number>;
+  po_number: string;
+  supplier_id: number;
+  status: PurchaseOrderStatus;
+  expected_date: string | null;
+  total_amount: string;
+  notes: string | null;
+  created_by: number;
+  approved_by: number | null;
+  created_at: Generated<Date>;
+  updated_at: Generated<Date>;
+}
+
+export interface PoItemsTable {
+  id: Generated<number>;
+  po_id: number;
+  item_id: number;
+  qty_ordered: string;
+  qty_received: string;
+  unit_price: string;
+}
+
 export interface Database {
   users: UsersTable;
   categories: CategoriesTable;
@@ -103,4 +145,8 @@ export interface Database {
   supplier_items: SupplierItemsTable;
   settings: SettingsTable;
   stock_movements: StockMovementsTable;
+  daily_usage: DailyUsageTable;
+  forecast_evaluations: ForecastEvaluationsTable;
+  purchase_orders: PurchaseOrdersTable;
+  po_items: PoItemsTable;
 }

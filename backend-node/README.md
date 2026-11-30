@@ -14,11 +14,11 @@ See `../docs/api-contract.md` for the frozen contract and
 | 0 | Frozen contract (`docs/api-contract.md`) | done |
 | 1 | Skeleton: config, CORS, error filter, request ids, health, migrations | done |
 | 2 | Auth: login, refresh, change-password, me, roles guard, lockout, owner bootstrap | done |
-| 3 | Reference data: categories, suppliers, supplier-items, settings | next |
-| 4 | Items: CRUD, search paging, CSV import | |
-| 5 | Stock: movements, locking, counts, history | |
-| 6 | Forecast, reorder, reports | |
-| 7 | Purchase orders, receiving, auto-draft, cron | |
+| 3 | Reference data: categories, suppliers, supplier-items, settings | done |
+| 4 | Items: CRUD, search paging, CSV import | done |
+| 5 | Stock: movements, locking, counts, history | done |
+| 6 | Forecast, reorder, reports | done |
+| 7 | Purchase orders, receiving, auto-draft, cron | next |
 | 8 | Jest + Supertest + Testcontainers parity run | |
 | 9 | Cutover | |
 
@@ -55,10 +55,13 @@ node scripts/smoke-auth.mjs
 ```
 src/
   config/     env loading, typed config, database URL
-  common/     error types, error filter, request id, decimal helpers, validation
+  common/     error types, error filter, request id, decimal helpers, KL dates, validation
   db/         Kysely instance, table types, migration runner
   auth/       login, JWT guard, roles guard, lockout, owner bootstrap
   health/     /health and /actuator/health
+  categories/ suppliers/ items/ stock/ settings/  feature modules
+  forecast/   reorder maths, daily usage job, forecast evaluation
+  report/     summary, waste, expiring
 ```
 
 ## Parity rules the code enforces
