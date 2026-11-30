@@ -6,7 +6,7 @@
   "outputDirectory": "frontend/dist",
   "functions": {
     "api/index.js": {
-      "includeFiles": ["backend-node/dist/**", "backend-node/node_modules/**"],
+      "includeFiles": "backend-node/dist/**",
       "maxDuration": 30
     }
   },
