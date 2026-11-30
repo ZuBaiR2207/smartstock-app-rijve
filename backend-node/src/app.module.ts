@@ -4,6 +4,7 @@ import { CategoryModule } from './categories/category.module';
 import { AppConfigModule } from './config/app-config.module';
 import { DbModule } from './db/db.module';
 import { HealthModule } from './health/health.module';
+import { ItemModule } from './item/item.module';
 import { SettingsModule } from './settings/settings.module';
 import { SupplierModule } from './suppliers/supplier.module';
 
@@ -13,6 +14,7 @@ import { SupplierModule } from './suppliers/supplier.module';
     DbModule,
     AuthModule,
     HealthModule,
+    ItemModule,
     CategoryModule,
     SupplierModule,
     SettingsModule,
