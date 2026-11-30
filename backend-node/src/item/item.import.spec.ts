@@ -7,20 +7,23 @@ const HEADER =
 function fakeDb() {
   const inserted: Record<string, unknown>[] = [];
   const db = {
-    selectFrom: () => ({
+    // Bulk lookups: SKUs and categories, loaded once per import.
+    selectFrom: (table: string) => ({
       select: () => ({
-        where: () => ({
-          executeTakeFirst: async () => undefined,
-        }),
+        execute: async () =>
+          table === 'categories'
+            ? [{ id: 7n, name: 'Dry Goods' }, { id: 8n, name: 'Sauces' }]
+            : [{ sku: 'OTHER-1' }],
       }),
     }),
     transaction: () => ({
       execute: async (callback: (trx: unknown) => Promise<void>) =>
         callback({
           insertInto: () => ({
-            values: (value: Record<string, unknown>) => ({
+            values: (values: Record<string, unknown> | Record<string, unknown>[]) => ({
               execute: async () => {
-                inserted.push(value);
+                const rows = Array.isArray(values) ? values : [values];
+                inserted.push(...rows);
               },
             }),
           }),

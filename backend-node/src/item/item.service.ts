@@ -174,6 +174,10 @@ export class ItemService {
   /**
    * A bad header rejects the whole file (409); otherwise valid rows are saved
    * and each bad row is reported with its 1-based line number.
+   *
+   * The SKU and category lookups are loaded once for the whole file: on a
+   * serverless host every query is a network round trip to a remote database,
+   * and per-row lookups made a 60-row import time out.
    */
   async importCsv(buffer: Buffer): Promise<ItemImportResponse> {
     const lines = buffer.toString('utf8').split(/\r?\n/);
@@ -192,12 +196,28 @@ export class ItemService {
     const accepted: Insertable<ItemsTable>[] = [];
     const seenSkus = new Set<string>();
 
+    // Existing SKUs, lower-cased name -> id for every category, loaded once.
+    const existingSkuRows = await this.db.db
+      .selectFrom('items')
+      .select('sku')
+      .execute();
+    const existingSkus = new Set(existingSkuRows.map((row) => row.sku));
+    const categoryRows = await this.db.db
+      .selectFrom('categories')
+      .select(['id', 'name'])
+      .execute();
+    const categoryByName = new Map(
+      categoryRows.map((row) => [row.name.toLowerCase(), Number(row.id)]),
+    );
+
     for (let index = 1; index < lines.length; index++) {
       const line = lines[index];
       const lineNumber = index + 1;
       if (line.trim() === '') continue;
       try {
-        accepted.push(await this.itemFromCsv(this.splitCsv(line), seenSkus));
+        accepted.push(
+          await this.itemFromCsv(this.splitCsv(line), seenSkus, existingSkus, categoryByName),
+        );
       } catch (error) {
         errors.push({
           line: lineNumber,
@@ -208,11 +228,9 @@ export class ItemService {
 
     if (accepted.length > 0) {
       // Java's saveAll runs inside the service transaction: the accepted rows
-      // commit together or not at all.
+      // commit together or not at all. One statement, not one per row.
       await this.db.db.transaction().execute(async (trx) => {
-        for (const item of accepted) {
-          await trx.insertInto('items').values(item).execute();
-        }
+        await trx.insertInto('items').values(accepted).execute();
       });
     }
 
@@ -222,6 +240,8 @@ export class ItemService {
   private async itemFromCsv(
     fields: string[],
     seenSkus: Set<string>,
+    existingSkus: Set<string>,
+    categoryByName: Map<string, number>,
   ): Promise<Insertable<ItemsTable>> {
     if (fields.length !== EXPECTED_COLUMNS.length) {
       throw new BusinessImportError(
@@ -236,12 +256,7 @@ export class ItemService {
       throw new BusinessImportError(`SKU appears twice in the file: ${sku}`);
     }
     seenSkus.add(sku);
-    const skuExists = await this.db.db
-      .selectFrom('items')
-      .select('id')
-      .where('sku', '=', sku)
-      .executeTakeFirst();
-    if (skuExists) {
+    if (existingSkus.has(sku)) {
       throw new BusinessImportError(`An item with SKU ${sku} already exists`);
     }
 
@@ -263,13 +278,11 @@ export class ItemService {
     const categoryName = fields[4].trim();
     let categoryId: number | null = null;
     if (categoryName !== '') {
-      const category = await this.db.db
-        .selectFrom('categories')
-        .select('id')
-        .where(sql<boolean>`lower(name) = lower(${categoryName})`)
-        .executeTakeFirst();
-      if (!category) throw new BusinessImportError(`Unknown category: ${categoryName}`);
-      categoryId = Number(category.id);
+      const category = categoryByName.get(categoryName.toLowerCase());
+      if (category === undefined) {
+        throw new BusinessImportError(`Unknown category: ${categoryName}`);
+      }
+      categoryId = category;
     }
 
     const perishable = this.parseBoolean(fields[5].trim());
