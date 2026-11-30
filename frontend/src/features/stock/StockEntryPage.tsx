@@ -3,7 +3,7 @@ import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 
 import { ApiError } from '../../api/client';
 import type { Item, ReorderOverview, StockMovementResponse, StockMovementType } from '../../api/types';
@@ -178,6 +178,11 @@ export function StockEntryPage() {
 
   return (
     <div className="stock">
+      <p className="stock__import-link">
+        <Link className="text-button" to="/stock/import">
+          {t('stock.importLink')}
+        </Link>
+      </p>
       <div className="stock__tabs" role="tablist" aria-label={t('stock.tabs')}>
         {tabs.map((candidate) => (
           <button

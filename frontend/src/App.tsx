@@ -16,6 +16,7 @@ import { OrdersPage } from './features/orders/OrdersPage';
 import { ReorderPage } from './features/reorder/ReorderPage';
 import { ReportsPage } from './features/reports/ReportsPage';
 import { StockEntryPage } from './features/stock/StockEntryPage';
+import { StockImportPage } from './features/stock/StockImportPage';
 import { SuppliersPage } from './features/suppliers/SuppliersPage';
 import { TodayPage } from './features/today/TodayPage';
 import { UsersPage } from './features/users/UsersPage';
@@ -57,6 +58,16 @@ export function App() {
           <Protected>
             <AppShell title={t('stock.title')}>
               <StockEntryPage />
+            </AppShell>
+          </Protected>
+        }
+      />
+      <Route
+        path="/stock/import"
+        element={
+          <Protected>
+            <AppShell title={t('stock.title')}>
+              <StockImportPage />
             </AppShell>
           </Protected>
         }
