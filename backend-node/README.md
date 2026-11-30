@@ -20,7 +20,7 @@ See `../docs/api-contract.md` for the frozen contract and
 | 6 | Forecast, reorder, reports | done |
 | 7 | Purchase orders, receiving, auto-draft, users | done |
 | 8 | Jest + Supertest + Testcontainers parity run | |
-| 9 | Cutover | |
+| 9 | Cutover | Vercel config ready |
 
 ## Run it
 
@@ -48,7 +48,40 @@ npm run build
 SMOKE_BASE_URL=http://localhost:8080 \
 SMOKE_EMAIL=owner@smartstock.local SMOKE_PASSWORD=... \
 node scripts/smoke-auth.mjs
+
+# purchase-order smoke: needs only SMOKE_EMAIL / SMOKE_PASSWORD and the
+# database name; everything else is loaded from the root .env
+DB_NAME=smartstock_phase3 SMOKE_EMAIL=owner@smartstock.local SMOKE_PASSWORD=... \
+node scripts/smoke-purchase.mjs
 ```
+
+## Deploying the API on Vercel
+
+The backend is serverless-ready: `src/app.ts` builds the app once and
+`api/index.js` hands Vercel the Express handler (`vercel.json` rewrites every
+path to it). Set the project root to `backend-node/` when importing it.
+
+Environment variables to configure in the Vercel dashboard:
+
+| Variable | Notes |
+|---|---|
+| `DATABASE_URL` | from Neon/Supabase; must include `?sslmode=require` |
+| `JWT_SECRET` | the **same** value the Spring app used, so existing tokens keep working (min 32 bytes) |
+| `JWT_ISSUER` | leave unset (defaults to `smartstock-api`) |
+| `CORS_ALLOWED_ORIGINS` | the deployed frontend URL, comma-separated |
+| `CRON_SECRET` | any random string; Vercel Cron sends it as a Bearer token |
+| `SCHEDULE_ENABLED` | set to `false` — serverless instances have no long-lived timers |
+| `DB_POOL_MAX` | `3` recommended; each warm instance holds its own pool |
+| `BOOTSTRAP_OWNER_EMAIL` / `BOOTSTRAP_OWNER_PASSWORD` | optional; creates the owner on a fresh database |
+
+Nightly jobs run as **Vercel Cron** (already in `vercel.json`), which calls the
+secret-guarded endpoints at Kuala Lumpur midnight:
+
+- `16:10 UTC` → `GET /api/cron/daily-usage` (00:10 KL usage roll-up)
+- `16:30 UTC` → `GET /api/cron/auto-draft` (00:30 auto-draft)
+
+Before first use, apply the schema to the production database from a machine
+with access: `DATABASE_URL=... npm run migrate`.
 
 ## Layout
 

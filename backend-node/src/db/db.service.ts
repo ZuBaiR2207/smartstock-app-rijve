@@ -21,7 +21,9 @@ export class DbService implements OnModuleDestroy {
   constructor(config: AppConfigService) {
     this.pool = new Pool({
       connectionString: config.databaseUrl,
-      max: 10,
+      // Serverless platforms share one pool per warm instance, so keep it small
+      // there (DB_POOL_MAX=3) to stay inside the provider's connection limit.
+      max: config.dbPoolMax,
       idleTimeoutMillis: 30_000,
       connectionTimeoutMillis: 10_000,
     });

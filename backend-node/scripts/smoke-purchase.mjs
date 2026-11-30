@@ -4,8 +4,27 @@ const require = createRequire(
   'C:/Users/zjuba/OneDrive/Desktop/smartstock-starter/backend-node/package.json',
 );
 const { Client } = require('pg');
+const { readFileSync } = require('node:fs');
+const { dirname, resolve } = require('node:path');
+const { fileURLToPath } = require('node:url');
 
-const base = 'http://localhost:18089';
+// Fall back to the repository .env so the script runs without hand-exported
+// DB_* variables, like the server itself does.
+if (!process.env.DB_HOST) {
+  try {
+    const envPath = resolve(dirname(fileURLToPath(import.meta.url)), '../../.env');
+    for (const line of readFileSync(envPath, 'utf8').split(/\r?\n/)) {
+      const match = /^([A-Za-z_][A-Za-z0-9_]*)=(.*)$/.exec(line.trim());
+      if (match && !line.trim().startsWith('#') && process.env[match[1]] === undefined) {
+        process.env[match[1]] = match[2].trim().replace(/^"(.*)"$/, '$1');
+      }
+    }
+  } catch {
+    // No .env; the caller must have exported everything.
+  }
+}
+
+const base = (process.env.SMOKE_BASE_URL ?? 'http://localhost:18089').replace(/\/$/, '');
 const email = process.env.SMOKE_EMAIL;
 const password = process.env.SMOKE_PASSWORD;
 
@@ -444,8 +463,8 @@ check('bad status 400', badStatus.status === 400, badStatus.body);
 
 // --- From suggestions and auto-draft --------------------------------------
 const db = new Client({
-  host: process.env.DB_HOST,
-  port: Number(process.env.DB_PORT),
+  host: process.env.DB_HOST ?? 'localhost',
+  port: Number(process.env.DB_PORT ?? 5432),
   database: process.env.DB_NAME,
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,

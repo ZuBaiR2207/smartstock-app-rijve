@@ -21,6 +21,9 @@ export class AppConfigService {
     timezone: string;
     autoDraftEnabled: boolean;
     autoDraftCron: string;
+    scheduleEnabled: boolean;
+    cronSecret: string;
+    dbPoolMax: number;
   };
 
   constructor() {
@@ -43,6 +46,12 @@ export class AppConfigService {
       timezone: process.env.APP_TIMEZONE?.trim() || 'Asia/Kuala_Lumpur',
       autoDraftEnabled: bool(process.env.AUTO_DRAFT_ENABLED, true),
       autoDraftCron: process.env.AUTO_DRAFT_CRON?.trim() || '0 30 0 * * *',
+      // Serverless platforms (Vercel) keep no long-lived process, so the in-process
+      // timers never fire; there the jobs are triggered by Vercel Cron instead.
+      scheduleEnabled: bool(process.env.SCHEDULE_ENABLED, true),
+      // Shared secret Vercel Cron sends as `Authorization: Bearer <CRON_SECRET>`.
+      cronSecret: process.env.CRON_SECRET?.trim() ?? '',
+      dbPoolMax: number(process.env.DB_POOL_MAX, 10),
     };
   }
 
@@ -96,6 +105,18 @@ export class AppConfigService {
 
   get autoDraftCron(): string {
     return this.values.autoDraftCron;
+  }
+
+  get scheduleEnabled(): boolean {
+    return this.values.scheduleEnabled;
+  }
+
+  get cronSecret(): string {
+    return this.values.cronSecret;
+  }
+
+  get dbPoolMax(): number {
+    return this.values.dbPoolMax;
   }
 }
 

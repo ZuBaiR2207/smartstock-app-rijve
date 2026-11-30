@@ -13,12 +13,19 @@ import { SettingsModule } from './settings/settings.module';
 import { StockModule } from './stock/stock.module';
 import { SupplierModule } from './suppliers/supplier.module';
 import { UserModule } from './users/user.module';
+import { CronModule } from './cron/cron.module';
+
+// The in-process timers only make sense on a long-lived server. On serverless
+// hosting (Vercel) SCHEDULE_ENABLED=false turns them off and Vercel Cron
+// triggers the same jobs through the /api/cron endpoints instead.
+const scheduleEnabled =
+  process.env.SCHEDULE_ENABLED?.trim().toLowerCase() !== 'false';
 
 @Module({
   imports: [
     AppConfigModule,
     DbModule,
-    ScheduleModule.forRoot(),
+    ...(scheduleEnabled ? [ScheduleModule.forRoot()] : []),
     AuthModule,
     HealthModule,
     ItemModule,
@@ -30,6 +37,7 @@ import { UserModule } from './users/user.module';
     ForecastModule,
     ReportModule,
     PurchaseModule,
+    CronModule,
   ],
 })
 export class AppModule {}

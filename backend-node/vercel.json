@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "installCommand": "npm install",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "dist/**",
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }],
+  "crons": [
+    {
+      "path": "/api/cron/daily-usage",
+      "schedule": "10 16 * * *"
+    },
+    {
+      "path": "/api/cron/auto-draft",
+      "schedule": "30 16 * * *"
+    }
+  ]
+}
