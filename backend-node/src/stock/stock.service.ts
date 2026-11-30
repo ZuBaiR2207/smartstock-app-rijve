@@ -47,6 +47,21 @@ export class StockService {
     user: AuthUser,
     poItemId: number | null,
   ): Promise<StockMovementResponse> {
+    return this.db.db
+      .transaction()
+      .execute((trx) => this.recordInTransaction(trx, request, user, poItemId));
+  }
+
+  /**
+   * The same write inside a caller's transaction, so receiving a purchase order
+   * updates the lines, the stock and the movements atomically.
+   */
+  async recordInTransaction(
+    trx: Transaction<Database>,
+    request: CreateStockMovementRequest,
+    user: AuthUser,
+    poItemId: number | null,
+  ): Promise<StockMovementResponse> {
     if (request.type !== 'IN' && poItemId !== null) {
       throw new BusinessError('Only received stock can be linked to an order.');
     }
@@ -54,50 +69,48 @@ export class StockService {
       throw new BusinessError('Stock counts are recorded from the stock count screen.');
     }
 
-    return this.db.db.transaction().execute(async (trx) => {
-      const item = await this.lockItem(trx, request.itemId);
-      if (!item.active) {
-        throw new ConflictError(`This item is no longer active: ${item.name_en}`);
-      }
+    const item = await this.lockItem(trx, request.itemId);
+    if (!item.active) {
+      throw new ConflictError(`This item is no longer active: ${item.name_en}`);
+    }
 
-      const quantity = qty(request.quantity);
-      const reasonCode = normalizeCode(request.reasonCode);
-      this.validate(request, item, reasonCode);
+    const quantity = qty(request.quantity);
+    const reasonCode = normalizeCode(request.reasonCode);
+    this.validate(request, item, reasonCode);
 
-      const current = new Decimal(item.quantity);
-      const delta = request.type === 'IN' ? quantity : quantity.neg();
-      const after = qty(current.plus(delta));
+    const current = new Decimal(item.quantity);
+    const delta = request.type === 'IN' ? quantity : quantity.neg();
+    const after = qty(current.plus(delta));
 
-      // R1: the table has a CHECK for this too, but the message should say
-      // what is left.
-      if (after.isNegative()) {
-        throw new ConflictError(`Only ${plain(item.quantity)} ${item.unit} left`);
-      }
+    // R1: the table has a CHECK for this too, but the message should say
+    // what is left.
+    if (after.isNegative()) {
+      throw new ConflictError(`Only ${plain(item.quantity)} ${item.unit} left`);
+    }
 
-      await trx
-        .updateTable('items')
-        .set({ quantity: after.toString() })
-        .where('id', '=', request.itemId)
-        .execute();
+    await trx
+      .updateTable('items')
+      .set({ quantity: after.toString() })
+      .where('id', '=', request.itemId)
+      .execute();
 
-      const movement = await trx
-        .insertInto('stock_movements')
-        .values({
-          item_id: request.itemId,
-          type: request.type,
-          quantity: delta.toString(),
-          quantity_after: after.toString(),
-          reason_code: reasonCode,
-          note: trimToNull(request.note),
-          expiry_date: request.type === 'IN' ? (request.expiryDate ?? null) : null,
-          po_item_id: poItemId,
-          user_id: user.id,
-        })
-        .returningAll()
-        .executeTakeFirstOrThrow();
+    const movement = await trx
+      .insertInto('stock_movements')
+      .values({
+        item_id: request.itemId,
+        type: request.type,
+        quantity: delta.toString(),
+        quantity_after: after.toString(),
+        reason_code: reasonCode,
+        note: trimToNull(request.note),
+        expiry_date: request.type === 'IN' ? (request.expiryDate ?? null) : null,
+        po_item_id: poItemId,
+        user_id: user.id,
+      })
+      .returningAll()
+      .executeTakeFirstOrThrow();
 
-      return this.toResponse(movement, item, user.name);
-    });
+    return this.toResponse(movement, item, user.name);
   }
 
   async history(

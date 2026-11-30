@@ -41,6 +41,8 @@ function join(parent: string, property: string): string {
  */
 function preferredMessage(constraints: Record<string, string>): string | undefined {
   const keys = Object.keys(constraints);
-  const blankKey = keys.find((key) => key === 'isNotEmpty' || key === 'isNotBlank');
+  const blankKey = keys.find(
+    (key) => key === 'isNotEmpty' || key === 'isNotBlank' || key === 'arrayNotEmpty',
+  );
   return blankKey ? constraints[blankKey] : constraints[keys[0]];
 }

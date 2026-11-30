@@ -137,6 +137,16 @@ export interface PoItemsTable {
   unit_price: string;
 }
 
+export interface PurchaseOrderStatusHistoryTable {
+  id: Generated<number>;
+  po_id: number;
+  from_status: PurchaseOrderStatus | null;
+  to_status: PurchaseOrderStatus;
+  actor_id: number | null;
+  note: string | null;
+  created_at: Generated<Date>;
+}
+
 export interface Database {
   users: UsersTable;
   categories: CategoriesTable;
@@ -149,4 +159,5 @@ export interface Database {
   forecast_evaluations: ForecastEvaluationsTable;
   purchase_orders: PurchaseOrdersTable;
   po_items: PoItemsTable;
+  purchase_order_status_history: PurchaseOrderStatusHistoryTable;
 }

@@ -18,7 +18,7 @@ See `../docs/api-contract.md` for the frozen contract and
 | 4 | Items: CRUD, search paging, CSV import | done |
 | 5 | Stock: movements, locking, counts, history | done |
 | 6 | Forecast, reorder, reports | done |
-| 7 | Purchase orders, receiving, auto-draft, cron | next |
+| 7 | Purchase orders, receiving, auto-draft, users | done |
 | 8 | Jest + Supertest + Testcontainers parity run | |
 | 9 | Cutover | |
 
